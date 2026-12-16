@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherWise | Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Header -->
+
+        <header class="header">
+            <h1>WeatherWise</h1>
+            <p>Your daily weather companion</p>
+        </header>
+
+
+        <!-- Search Section -->
+
+        <form id="search-form" class="search-form">
+
+            <input
+                type="search"
+                id="city-input"
+                placeholder="Search city, e.g. Colombo"
+                aria-label="City name"
+                minlength="2"
+                required
+            >
+
+            <button type="submit" id="search-btn">
+                Search
+            </button>
+
+        </form>
+
+
+        <!-- Popular Cities -->
+
+        <div class="popular-cities">
+
+            <span>Popular cities:</span>
+
+            <button class="city-btn" data-city="Colombo, Sri Lanka">
+                Colombo
+            </button>
+
+            <button class="city-btn" data-city="Kandy, Sri Lanka">
+                Kandy
+            </button>
+
+            <button class="city-btn" data-city="London">
+                London
+            </button>
+
+            <button class="city-btn" data-city="Dubai">
+                Dubai
+            </button>
+
+            <button class="city-btn" data-city="Tokyo">
+                Tokyo
+            </button>
+
+        </div>
+
+
+        <!-- Status Messages -->
+
+        <div id="loading" class="loading" role="status" hidden>
+            <div class="spinner"></div>
+            <p>Loading weather information...</p>
+        </div>
+
+        <p id="error-message" class="error-message"
+           role="alert" hidden></p>
+
+
+        <!-- Weather Dashboard -->
+
+        <section id="weather-dashboard" hidden>
+
+            <div class="weather-grid">
+
+                <!-- Current Weather -->
+
+                <article class="card current-weather">
+
+                    <div class="location">
+                        <h2 id="city-name">--</h2>
+                        <p id="current-date">--</p>
+                    </div>
+
+                    <div class="weather-main">
+
+                        <div>
+                            <h2 id="temperature">--°C</h2>
+                            <p id="weather-description">--</p>
+                        </div>
+
+                        <div id="weather-icon"
+                             class="weather-icon"
+                             aria-hidden="true">
+                            ☀️
+                        </div>
+
+                    </div>
+
+                    <p id="last-updated"
+                       class="last-updated">
+                        --
+                    </p>
+
+                </article>
+
+
+                <!-- Weather Details -->
+
+                <div class="details-grid">
+
+                    <article class="card detail-card">
+                        <span class="detail-icon">💧</span>
+                        <h3>Humidity</h3>
+                        <p id="humidity">--%</p>
+                    </article>
+
+                    <article class="card detail-card">
+                        <span class="detail-icon">💨</span>
+                        <h3>Wind Speed</h3>
+                        <p id="wind-speed">-- km/h</p>
+                    </article>
+
+                    <article class="card detail-card">
+                        <span class="detail-icon">🌡️</span>
+                        <h3>Feels Like</h3>
+                        <p id="feels-like">--°C</p>
+                    </article>
+
+                    <article class="card detail-card">
+                        <span class="detail-icon">☀️</span>
+                        <h3>Today's Max UV Index</h3>
+                        <p id="uv-index">--</p>
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- Forecast Section -->
+
+            <section class="forecast-section">
+
+                <h2>5-Day Weather Forecast</h2>
+
+                <div id="forecast-container"
+                     class="forecast-grid">
+
+                    <!-- Generated using JavaScript -->
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>WeatherWise | Weather Dashboard</p>
+
+            <p>
+                Weather data provided by
+                <a href="https://open-meteo.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open-Meteo
+                </a>
+                |
+                Location data:
+                <a href="https://www.geonames.org/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GeoNames
+                </a>
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
